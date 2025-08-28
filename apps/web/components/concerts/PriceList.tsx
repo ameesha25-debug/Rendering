@@ -1,8 +1,8 @@
 import { Card } from "@workspace/ui/components/card";
 import type { ApiResponse } from "@/lib/client";
-
+ 
 export type ConcertDetail = ApiResponse<"/api/concerts/{id}">;
-
+ 
 /**
  * Minimal list of zone prices.
  */
@@ -22,4 +22,4 @@ export function PriceList({ concert }: { concert: ConcertDetail }) {
       </ul>
     </Card>
   );
-} 
+}

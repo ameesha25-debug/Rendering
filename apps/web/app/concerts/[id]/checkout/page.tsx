@@ -3,7 +3,7 @@ Assignment (Problem): This page must be a Client Component. Make the necessary c
 */
 
 /* Client Side Rendering */
-
+"use client";
 import { useQuery } from "@tanstack/react-query";
 import { client } from "@/lib/client";
 import { ConcertHeader } from "@/components/concerts/ConcertHeader";

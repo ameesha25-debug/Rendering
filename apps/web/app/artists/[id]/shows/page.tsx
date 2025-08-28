@@ -7,6 +7,12 @@ What to do:
 3) Use <Suspense> in this page (or its child) for streaming, not client-side loading state.
 4) Avoid hydration issues by not using client-only APIs in server files.
 */
+import { ArtistBio } from "@/components/artists/ArtistBio";
+import { ArtistConcertsSkeleton } from "@/components/artists/ArtistConcertsSkeleton";
+import { ArtistShowsList } from "@/components/artists/ArtistShowsList";
+import { SocialLinks } from "@/components/artists/SocialLinks";
+import { client } from "@/lib/client";
+import React, {Suspense} from "react";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -14,10 +20,24 @@ interface PageProps {
 
 export default async function ArtistShowsPage({ params }: PageProps) {
   const { id } = await params;
+  const {data: artist} = await client.GET("/api/artists/{id}",{
+    params: { path: { id: +id } },
+  })
+  if(!artist){
+    return <div>Artist not found.</div>
+  }
+  return(
+    <main className="space-y-4 p-10">
+      <ArtistBio artist={artist}/>
+      <SocialLinks artist={artist}/>
+      <Suspense fallback={<ArtistConcertsSkeleton />}>
+        <ArtistShowsList id={+id}/>
+      </Suspense>
+    </main>
+  )
   // TODO: Implement server-side fetch for artist details and render:
   // - <ArtistBio /> and <SocialLinks /> with server data
   // - <ArtistShowsList id={Number(id)} /> as a Server Component that fetches and renders shows
   // Hint: Wrap the shows list in <Suspense fallback={<ArtistConcertsSkeleton />} /> to stream in.
-  void id;
-  return null;
+
 }
